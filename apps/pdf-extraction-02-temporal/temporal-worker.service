@@ -1,0 +1,15 @@
+[Unit]
+Description=Temporal PDF Pipeline Worker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ahmadmajde22
+WorkingDirectory=/mnt/e/CODES/Temporal-crash-course/apps/pdf-extraction-02-temporal
+ExecStart=/mnt/e/CODES/Temporal-crash-course/.venv/bin/python worker.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
